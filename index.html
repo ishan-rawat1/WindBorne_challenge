@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windborne Weather Balloon Tracker</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Windborne Weather Balloon Constellation</h1>
+            <p class="subtitle">Live balloon positions combined with real-time weather data</p>
+        </header>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="timeSlider">Historical Data (hours ago):</label>
+                <input type="range" id="timeSlider" min="0" max="23" value="0" step="1">
+                <span id="timeDisplay">Current (0h)</span>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Active Balloons:</span>
+                    <span id="balloonCount">-</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Avg Altitude:</span>
+                    <span id="avgAltitude">-</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Data Status:</span>
+                    <span id="dataStatus">Loading...</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="map"></div>
+
+        <div class="info-panel">
+            <h3>About This Project</h3>
+            <p>This visualization combines Windborne's live balloon constellation data with OpenWeatherMap's weather API to show how these atmospheric sensors interact with real-time weather conditions.</p>
+            <p><strong>Features:</strong></p>
+            <ul>
+                <li>Interactive map showing current balloon positions worldwide</li>
+                <li>Weather data (temperature, wind, conditions) at each balloon location</li>
+                <li>24-hour historical playback of balloon movements</li>
+                <li>Robust error handling for corrupted API data</li>
+                <li>Color-coded balloons by altitude</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
